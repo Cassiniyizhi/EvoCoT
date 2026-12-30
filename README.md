@@ -12,10 +12,9 @@ Improved using Qwen.
 
 Use Linux, Python 3.12 with `venv` and NVIDIA GPUs with BF16 support.
 
-Place `EvoCoT-artifacts.zip` in the repository root to evaluate the paper's adapters. [evaluate.py](evaluate.py) installs the dependencies automatically.
+The four LoRA adapters are included in [adapters/](adapters). [evaluate.py](evaluate.py) installs the dependencies automatically.
 
 ```bash
-unzip -nq EvoCoT-artifacts.zip 'adapters/*'
 python3.12 evaluate.py --size 3B --task gsm8k
 ```
 

@@ -3,6 +3,5 @@ __pycache__/
 .venv*/
 outputs/
 results/
-adapters/
 EvoCoT-artifacts.zip
 .DS_Store
