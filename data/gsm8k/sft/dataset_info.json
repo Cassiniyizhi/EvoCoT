@@ -1,0 +1,38 @@
+{
+  "evocot_qwen25_3b_gsm8k_train": {
+    "file_name": "evocot_qwen25_3b_gsm8k_train.json",
+    "formatting": "alpaca",
+    "columns": {
+      "prompt": "instruction",
+      "query": "input",
+      "response": "output"
+    }
+  },
+  "evocot_qwen25_3b_gsm8k_validation": {
+    "file_name": "evocot_qwen25_3b_gsm8k_validation.json",
+    "formatting": "alpaca",
+    "columns": {
+      "prompt": "instruction",
+      "query": "input",
+      "response": "output"
+    }
+  },
+  "evocot_qwen25_7b_gsm8k_train": {
+    "file_name": "evocot_qwen25_7b_gsm8k_train.json",
+    "formatting": "alpaca",
+    "columns": {
+      "prompt": "instruction",
+      "query": "input",
+      "response": "output"
+    }
+  },
+  "evocot_qwen25_7b_gsm8k_validation": {
+    "file_name": "evocot_qwen25_7b_gsm8k_validation.json",
+    "formatting": "alpaca",
+    "columns": {
+      "prompt": "instruction",
+      "query": "input",
+      "response": "output"
+    }
+  }
+}

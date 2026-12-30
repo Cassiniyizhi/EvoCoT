@@ -1,0 +1,366 @@
+{
+  "3b_gsm8k": {
+    "base": "Qwen/Qwen2.5-3B-Instruct",
+    "revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1",
+    "construction": {
+      "initial": {
+        "dataset": "gsm8k",
+        "source_limit": null,
+        "seed": 42,
+        "source_batch_size": 128,
+        "max_new_tokens": 512,
+        "max_model_len": 4096,
+        "gpu_memory_utilization": 0.85,
+        "include_all_questions": true
+      },
+      "search": {
+        "dataset": "gsm8k",
+        "source_limit": null,
+        "seed": 42,
+        "num_shards": 1,
+        "batch_size": 4,
+        "warmup_batches": 2,
+        "max_batches_per_ratio": 6,
+        "min_source_yield": 0.01,
+        "min_relative_yield": 0.25,
+        "original_recovery_round_sizes": [
+          4,
+          8
+        ]
+      },
+      "sampling": {
+        "seed": 42,
+        "candidates_per_round": 4,
+        "max_candidates_per_family": 24,
+        "source_shard_size": 128,
+        "temperature": 0.7,
+        "top_k": 40,
+        "top_p": 0.95,
+        "max_new_tokens": 512,
+        "max_model_len": 4096,
+        "gpu_memory_utilization": 0.85,
+        "grading_workers": 7
+      },
+      "grid": {
+        "high": [
+          0.4,
+          0.5,
+          0.6
+        ],
+        "medium": [
+          0.7,
+          0.8,
+          0.9
+        ]
+      },
+      "demonstrations": "reasoning/examples.json",
+      "filter_by_dataset": "gsm8k",
+      "input_questions": 7473,
+      "complete_before_final_filter": 4179,
+      "retained": 4179
+    },
+    "training": {
+      "config": "recipes/3b_gsm8k.yaml",
+      "splits": {
+        "train": {
+          "file": "data/gsm8k/sft/evocot_qwen25_3b_gsm8k_train.json",
+          "questions": 3761
+        },
+        "validation": {
+          "file": "data/gsm8k/sft/evocot_qwen25_3b_gsm8k_validation.json",
+          "questions": 418
+        }
+      },
+      "target_ids": "data/split_ids.csv",
+      "requirements": "requirements.txt"
+    },
+    "evaluation": {
+      "questions": "data/gsm8k/test.jsonl",
+      "entry": "evaluate.py",
+      "requirements": "recipes/eval-3b.txt",
+      "engine": "Transformers SDPA, merged LoRA",
+      "greedy": true,
+      "seed": 42,
+      "max_new_tokens": 2048,
+      "adapters": {
+        "Base": null,
+        "Original": "adapters/EvoCoT-Qwen2.5-3B-Instruct-GSM8K",
+        "Medium": "adapters/EvoCoT-Qwen2.5-3B-Instruct-GSM8K",
+        "High": "adapters/EvoCoT-Qwen2.5-3B-Instruct-GSM8K"
+      }
+    }
+  },
+  "3b_math": {
+    "base": "Qwen/Qwen2.5-3B-Instruct",
+    "revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1",
+    "construction": {
+      "initial": {
+        "dataset": "math",
+        "source_limit": null,
+        "seed": 42,
+        "source_batch_size": 128,
+        "max_new_tokens": 1024,
+        "max_model_len": 4096,
+        "gpu_memory_utilization": 0.85,
+        "include_all_questions": true
+      },
+      "search": {
+        "dataset": "math",
+        "source_limit": null,
+        "seed": 42,
+        "num_shards": 1,
+        "batch_size": 4,
+        "warmup_batches": 2,
+        "max_batches_per_ratio": 6,
+        "min_source_yield": 0.01,
+        "min_relative_yield": 0.25,
+        "original_recovery_round_sizes": [
+          4,
+          8
+        ]
+      },
+      "sampling": {
+        "seed": 42,
+        "candidates_per_round": 4,
+        "max_candidates_per_family": 24,
+        "source_shard_size": 128,
+        "temperature": 0.7,
+        "top_k": 40,
+        "top_p": 0.95,
+        "max_new_tokens": 1024,
+        "max_model_len": 4096,
+        "gpu_memory_utilization": 0.85,
+        "grading_workers": 7
+      },
+      "grid": {
+        "high": [
+          0.4,
+          0.5,
+          0.6
+        ],
+        "medium": [
+          0.7,
+          0.8,
+          0.9
+        ]
+      },
+      "demonstrations": "reasoning/examples.json",
+      "filter_by_dataset": "math",
+      "input_questions": 7500,
+      "complete_before_final_filter": 3211,
+      "retained": 3211
+    },
+    "training": {
+      "config": "recipes/3b_math.yaml",
+      "splits": {
+        "train": {
+          "file": "data/math/sft/evocot_qwen25_3b_math_train.json",
+          "questions": 2890
+        },
+        "validation": {
+          "file": "data/math/sft/evocot_qwen25_3b_math_validation.json",
+          "questions": 321
+        }
+      },
+      "target_ids": "data/split_ids.csv",
+      "requirements": "requirements.txt"
+    },
+    "evaluation": {
+      "questions": "data/math/test.jsonl",
+      "entry": "evaluate.py",
+      "requirements": "recipes/eval-3b.txt",
+      "engine": "Transformers SDPA, merged LoRA",
+      "greedy": true,
+      "seed": 42,
+      "max_new_tokens": 4096,
+      "adapters": {
+        "Base": null,
+        "Original": "adapters/EvoCoT-Qwen2.5-3B-Instruct-MATH",
+        "Medium": "adapters/EvoCoT-Qwen2.5-3B-Instruct-MATH",
+        "High": "adapters/EvoCoT-Qwen2.5-3B-Instruct-MATH"
+      }
+    }
+  },
+  "7b_gsm8k": {
+    "base": "Qwen/Qwen2.5-7B-Instruct",
+    "revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+    "construction": {
+      "initial": {
+        "dataset": "gsm8k",
+        "source_limit": null,
+        "seed": 42,
+        "source_batch_size": 128,
+        "max_new_tokens": 512,
+        "max_model_len": 4096,
+        "gpu_memory_utilization": 0.85,
+        "include_all_questions": true
+      },
+      "search": {
+        "dataset": "gsm8k",
+        "source_limit": null,
+        "seed": 42,
+        "num_shards": 1,
+        "batch_size": 4,
+        "warmup_batches": 2,
+        "max_batches_per_ratio": 6,
+        "min_source_yield": 0.01,
+        "min_relative_yield": 0.25,
+        "original_recovery_round_sizes": [
+          4,
+          8
+        ]
+      },
+      "sampling": {
+        "seed": 42,
+        "candidates_per_round": 4,
+        "max_candidates_per_family": 24,
+        "source_shard_size": 128,
+        "temperature": 0.7,
+        "top_k": 40,
+        "top_p": 0.95,
+        "max_new_tokens": 512,
+        "max_model_len": 4096,
+        "gpu_memory_utilization": 0.85,
+        "grading_workers": 7
+      },
+      "grid": {
+        "high": [
+          0.4,
+          0.5,
+          0.6
+        ],
+        "medium": [
+          0.7,
+          0.8,
+          0.9
+        ]
+      },
+      "demonstrations": "reasoning/examples.json",
+      "filter_by_dataset": "gsm8k",
+      "input_questions": 7473,
+      "complete_before_final_filter": 4365,
+      "retained": 3695
+    },
+    "training": {
+      "config": "recipes/7b_gsm8k.yaml",
+      "splits": {
+        "train": {
+          "file": "data/gsm8k/sft/evocot_qwen25_7b_gsm8k_train.json",
+          "questions": 3344
+        },
+        "validation": {
+          "file": "data/gsm8k/sft/evocot_qwen25_7b_gsm8k_validation.json",
+          "questions": 351
+        }
+      },
+      "target_ids": "data/split_ids.csv",
+      "requirements": "requirements.txt"
+    },
+    "evaluation": {
+      "questions": "data/gsm8k/test.jsonl",
+      "entry": "evaluate.py",
+      "requirements": "recipes/eval-7b.txt",
+      "engine": "vLLM, dynamic LoRA",
+      "greedy": true,
+      "seed": 42,
+      "max_new_tokens": 2048,
+      "adapters": {
+        "Base": null,
+        "Original": "adapters/EvoCoT-Qwen2.5-7B-Instruct-GSM8K",
+        "Medium": "adapters/EvoCoT-Qwen2.5-7B-Instruct-GSM8K",
+        "High": "adapters/EvoCoT-Qwen2.5-7B-Instruct-GSM8K"
+      }
+    }
+  },
+  "7b_math": {
+    "base": "Qwen/Qwen2.5-7B-Instruct",
+    "revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+    "construction": {
+      "initial": {
+        "dataset": "math",
+        "source_limit": null,
+        "seed": 42,
+        "source_batch_size": 128,
+        "max_new_tokens": 1024,
+        "max_model_len": 4096,
+        "gpu_memory_utilization": 0.85,
+        "include_all_questions": true
+      },
+      "search": {
+        "dataset": "math",
+        "source_limit": null,
+        "seed": 42,
+        "num_shards": 1,
+        "batch_size": 4,
+        "warmup_batches": 2,
+        "max_batches_per_ratio": 6,
+        "min_source_yield": 0.01,
+        "min_relative_yield": 0.25,
+        "original_recovery_round_sizes": [
+          4,
+          8
+        ]
+      },
+      "sampling": {
+        "seed": 42,
+        "candidates_per_round": 4,
+        "max_candidates_per_family": 24,
+        "source_shard_size": 128,
+        "temperature": 0.7,
+        "top_k": 40,
+        "top_p": 0.95,
+        "max_new_tokens": 1024,
+        "max_model_len": 4096,
+        "gpu_memory_utilization": 0.85,
+        "grading_workers": 7
+      },
+      "grid": {
+        "high": [
+          0.4,
+          0.5,
+          0.6
+        ],
+        "medium": [
+          0.7,
+          0.8,
+          0.9
+        ]
+      },
+      "demonstrations": "reasoning/examples.json",
+      "filter_by_dataset": "math",
+      "input_questions": 7500,
+      "complete_before_final_filter": 4411,
+      "retained": 3548
+    },
+    "training": {
+      "config": "recipes/7b_math.yaml",
+      "splits": {
+        "train": {
+          "file": "data/math/sft/evocot_qwen25_7b_math_train.json",
+          "questions": 3191
+        },
+        "validation": {
+          "file": "data/math/sft/evocot_qwen25_7b_math_validation.json",
+          "questions": 357
+        }
+      },
+      "target_ids": "data/split_ids.csv",
+      "requirements": "requirements.txt"
+    },
+    "evaluation": {
+      "questions": "data/math/test.jsonl",
+      "entry": "evaluate.py",
+      "requirements": "recipes/eval-7b.txt",
+      "engine": "vLLM, dynamic LoRA",
+      "greedy": true,
+      "seed": 42,
+      "max_new_tokens": 4096,
+      "adapters": {
+        "Base": null,
+        "Original": "adapters/EvoCoT-Qwen2.5-7B-Instruct-MATH",
+        "Medium": "adapters/EvoCoT-Qwen2.5-7B-Instruct-MATH",
+        "High": "adapters/EvoCoT-Qwen2.5-7B-Instruct-MATH"
+      }
+    }
+  }
+}

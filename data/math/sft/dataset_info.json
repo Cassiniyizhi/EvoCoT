@@ -1,0 +1,38 @@
+{
+  "evocot_qwen25_3b_math_train": {
+    "file_name": "evocot_qwen25_3b_math_train.json",
+    "formatting": "alpaca",
+    "columns": {
+      "prompt": "instruction",
+      "query": "input",
+      "response": "output"
+    }
+  },
+  "evocot_qwen25_3b_math_validation": {
+    "file_name": "evocot_qwen25_3b_math_validation.json",
+    "formatting": "alpaca",
+    "columns": {
+      "prompt": "instruction",
+      "query": "input",
+      "response": "output"
+    }
+  },
+  "evocot_qwen25_7b_math_train": {
+    "file_name": "evocot_qwen25_7b_math_train.json",
+    "formatting": "alpaca",
+    "columns": {
+      "prompt": "instruction",
+      "query": "input",
+      "response": "output"
+    }
+  },
+  "evocot_qwen25_7b_math_validation": {
+    "file_name": "evocot_qwen25_7b_math_validation.json",
+    "formatting": "alpaca",
+    "columns": {
+      "prompt": "instruction",
+      "query": "input",
+      "response": "output"
+    }
+  }
+}

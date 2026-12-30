@@ -1,0 +1,114 @@
+[
+  {
+    "dataset": "gsm8k",
+    "source_id": null,
+    "target_ratio": 0.4,
+    "target_tokens": 74,
+    "question": "A school buys 18 boxes of pencils with 24 pencils per box. It gives 5 pencils to each of 63 students and divides the remaining pencils equally among 9 classrooms. How many pencils does each classroom receive?",
+    "solution": "The school buys $18\\times24=432$ pencils. Students receive $63\\times5=315$, leaving $432-315=117$. Each of 9 classrooms gets $117\\div9=13$. Therefore, each classroom receives $\\boxed{13}$ pencils."
+  },
+  {
+    "dataset": "gsm8k",
+    "source_id": null,
+    "target_ratio": 0.5,
+    "target_tokens": 77,
+    "question": "A school buys 18 boxes of pencils with 24 pencils per box. It gives 5 pencils to each of 63 students and divides the remaining pencils equally among 9 classrooms. How many pencils does each classroom receive?",
+    "solution": "There are $18\\times24=432$ pencils. The students receive $5\\times63=315$, leaving $432-315=117$. Dividing the remainder among 9 classrooms gives $117\\div9=13$. Therefore, each classroom receives $\\boxed{13}$ pencils."
+  },
+  {
+    "dataset": "gsm8k",
+    "source_id": null,
+    "target_ratio": 0.6,
+    "target_tokens": 92,
+    "question": "A school buys 18 boxes of pencils with 24 pencils per box. It gives 5 pencils to each of 63 students and divides the remaining pencils equally among 9 classrooms. How many pencils does each classroom receive?",
+    "solution": "First, the school buys $18\\times24=432$ pencils. Giving 5 pencils to each of 63 students uses $5\\times63=315$ pencils, so $432-315=117$ remain. Sharing these equally among 9 classrooms gives $117\\div9=13$. Therefore, each classroom receives $\\boxed{13}$ pencils."
+  },
+  {
+    "dataset": "gsm8k",
+    "source_id": null,
+    "target_ratio": 0.7,
+    "target_tokens": 105,
+    "question": "A school buys 18 boxes of pencils with 24 pencils per box. It gives 5 pencils to each of 63 students and divides the remaining pencils equally among 9 classrooms. How many pencils does each classroom receive?",
+    "solution": "First calculate the total number of pencils bought: $18\\times24=432$. Next calculate how many pencils are given to the students: $63\\times5=315$. Thus, $432-315=117$ pencils remain after the distribution to students. These remaining pencils are shared equally by 9 classrooms, so each classroom receives $117\\div9=13$ pencils. Hence the answer is $\\boxed{13}$."
+  },
+  {
+    "dataset": "gsm8k",
+    "source_id": null,
+    "target_ratio": 0.8,
+    "target_tokens": 117,
+    "question": "A school buys 18 boxes of pencils with 24 pencils per box. It gives 5 pencils to each of 63 students and divides the remaining pencils equally among 9 classrooms. How many pencils does each classroom receive?",
+    "solution": "The total supply is found by multiplying the 18 boxes by 24 pencils per box: $18\\times24=432$. The school distributes $63\\times5=315$ pencils to the students. This leaves $432-315=117$ pencils for the classrooms; only these unused pencils are divided. Because the 9 classrooms share the remainder equally, the amount per classroom is $117\\div9=13$. Therefore, every classroom receives $\\boxed{13}$."
+  },
+  {
+    "dataset": "gsm8k",
+    "source_id": null,
+    "target_ratio": 0.9,
+    "target_tokens": 142,
+    "question": "A school buys 18 boxes of pencils with 24 pencils per box. It gives 5 pencils to each of 63 students and divides the remaining pencils equally among 9 classrooms. How many pencils does each classroom receive?",
+    "solution": "We first determine the complete supply of pencils. With 18 boxes and 24 pencils in every box, the school has $18\\times24=432$ pencils. It then gives 5 pencils to each of 63 students, which uses $5\\times63=315$ pencils. The number still available is therefore $432-315=117$. Finally, the school divides those 117 pencils equally among 9 classrooms. Since $117\\div9=13$, every classroom receives the same 13 pencils. The requested number of pencils per classroom is $\\boxed{13}$."
+  },
+  {
+    "dataset": "gsm8k",
+    "source_id": null,
+    "target_ratio": 1.0,
+    "target_tokens": 155,
+    "question": "A school buys 18 boxes of pencils with 24 pencils per box. It gives 5 pencils to each of 63 students and divides the remaining pencils equally among 9 classrooms. How many pencils does each classroom receive?",
+    "solution": "To find the number received by each classroom, begin with the total number of pencils purchased. There are 18 boxes containing 24 pencils each, so the school buys $18\\times24=432$ pencils in all. It gives 5 pencils to every one of the 63 students. That distribution uses $5\\times63=315$ pencils. Subtracting from the original supply leaves $432-315=117$ pencils. The remaining 117 pencils are then divided equally among 9 classrooms. The equal share is $117\\div9=13$ pencils per classroom. Therefore, each of the nine classrooms receives $\\boxed{13}$ pencils."
+  },
+  {
+    "dataset": "math",
+    "source_id": null,
+    "target_ratio": 0.4,
+    "target_tokens": 53,
+    "question": "The roots of $x^2-7x+10=0$ are $r$ and $s$. Find $r^2+s^2$.",
+    "solution": "Vieta gives $r+s=7$ and $rs=10$. Thus $r^2+s^2=(r+s)^2-2rs=49-20=29$, so the answer is $\\boxed{29}$."
+  },
+  {
+    "dataset": "math",
+    "source_id": null,
+    "target_ratio": 0.5,
+    "target_tokens": 77,
+    "question": "The roots of $x^2-7x+10=0$ are $r$ and $s$. Find $r^2+s^2$.",
+    "solution": "We do not need to solve for the roots separately. By Vieta's formulas, $r+s=7$ and $rs=10$. Therefore, $r^2+s^2=(r+s)^2-2rs=7^2-2(10)=49-20=29$. Thus the value is $\\boxed{29}$."
+  },
+  {
+    "dataset": "math",
+    "source_id": null,
+    "target_ratio": 0.6,
+    "target_tokens": 96,
+    "question": "The roots of $x^2-7x+10=0$ are $r$ and $s$. Find $r^2+s^2$.",
+    "solution": "For $x^2-7x+10=0$, Vieta's formulas give $r+s=7$ and $rs=10$. Using $(r+s)^2=r^2+2rs+s^2$, we get $r^2+s^2=(r+s)^2-2rs=7^2-2(10)=49-20=29$. Therefore, the answer is $\\boxed{29}$."
+  },
+  {
+    "dataset": "math",
+    "source_id": null,
+    "target_ratio": 0.7,
+    "target_tokens": 113,
+    "question": "The roots of $x^2-7x+10=0$ are $r$ and $s$. Find $r^2+s^2$.",
+    "solution": "For the monic quadratic $x^2-7x+10=0$, Vieta's formulas give the sum and product of the roots: $r+s=7$ and $rs=10$. Squaring the sum yields $(r+s)^2=r^2+2rs+s^2$. Hence $r^2+s^2=(r+s)^2-2\\cdot10=49-20=29$. Therefore, the requested value is $\\boxed{29}$."
+  },
+  {
+    "dataset": "math",
+    "source_id": null,
+    "target_ratio": 0.8,
+    "target_tokens": 126,
+    "question": "The roots of $x^2-7x+10=0$ are $r$ and $s$. Find $r^2+s^2$.",
+    "solution": "The coefficients of the monic quadratic determine the sum and product of its roots. By Vieta's formulas, $r+s=7$ and $rs=10$. We need the sum of their squares, so expand $(r+s)^2$: $(r+s)^2=r^2+2rs+s^2$. Solving for the desired expression gives $r^2+s^2=(r+s)^2-2rs$. Substitution yields $7^2-2(10)=49-20=29$. Hence $r^2+s^2=\\boxed{29}$."
+  },
+  {
+    "dataset": "math",
+    "source_id": null,
+    "target_ratio": 0.9,
+    "target_tokens": 146,
+    "question": "The roots of $x^2-7x+10=0$ are $r$ and $s$. Find $r^2+s^2$.",
+    "solution": "We can compute the expression without solving separately for both roots. For the monic polynomial $x^2-7x+10$, Vieta's formulas state that the roots satisfy $r+s=7$ and $rs=10$. Now expand the square of their sum: $(r+s)^2=r^2+2rs+s^2$. Rearranging gives $r^2+s^2=(r+s)^2-2rs$. Substituting the known sum and product, we obtain $r^2+s^2=7^2-2(10)=49-20=29$. Consequently, the value requested in the problem is $\\boxed{29}$."
+  },
+  {
+    "dataset": "math",
+    "source_id": null,
+    "target_ratio": 1.0,
+    "target_tokens": 165,
+    "question": "The roots of $x^2-7x+10=0$ are $r$ and $s$. Find $r^2+s^2$.",
+    "solution": "The quadratic is monic, so its coefficients directly give relations between its two roots. Applying Vieta's formulas to $x^2-7x+10=0$, we obtain $r+s=7$ from the coefficient of $x$ and $rs=10$ from the constant term. To calculate the requested sum of squares, start from the identity $(r+s)^2=r^2+2rs+s^2$. Rearranging this identity gives $r^2+s^2=(r+s)^2-2rs$. Now substitute the sum and product of the roots: $r^2+s^2=7^2-2\\cdot10=49-20=29$. Thus, the requested value of the expression is $\\boxed{29}$."
+  }
+]
